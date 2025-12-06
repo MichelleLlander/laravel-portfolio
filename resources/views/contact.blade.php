@@ -53,19 +53,15 @@
             <ul class="list-unstyled">
                 <li class="mb-2">
                     <i class="fas fa-envelope text-danger me-2"></i>
-                    Email: <a href="mailto:aljundalman12@gmail.com">aljundalman12@gmail.com</a>
+                    Email: <a href="mailto:michelle.llander@neu.edu.ph">michelle.llander@neu.edu.ph</a>
                 </li>
                 <li class="mb-2">
                     <i class="fas fa-phone text-success me-2"></i>
-                    Phone: <a href="tel:+639192888483">+63 919 288 8483</a>
+                    Phone: <a href="tel:+639306237299">0930 623 7299</a>
                 </li>
                 <li class="mb-2">
                     <i class="fab fa-github text-dark me-2"></i>
-                    GitHub: <a href="https://github.com/AljunD" target="_blank">github.com/AljunD</a>
-                </li>
-                <li class="mb-2">
-                    <i class="fab fa-linkedin text-info me-2"></i>
-                    LinkedIn: <a href="https://linkedin.com/in/aljun-dalman" target="_blank">linkedin.com/in/aljun-dalman</a>
+                    GitHub: <a href="https://github.com/MichelleLlander" target="_blank">github.com/MichelleLlander</a>
                 </li>
             </ul>
         </div>

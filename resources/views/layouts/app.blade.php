@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>@yield('title') – Aljun B. Dalman Portfolio</title>
+  <title>@yield('title') – Michelle Llander Portfolio</title>
 
   <!-- Bootstrap & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -13,73 +13,90 @@
   <link rel="stylesheet" href="{{ asset('css/style.css') }}">
   <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
-  <!-- Enhanced Theme Styles -->
+  <!-- Enhanced Pink Theme Styles -->
   <style>
     :root {
       scroll-behavior: smooth;
       --transition-speed: 0.3s;
+      --pink-primary: #ff69b4;
+      --pink-secondary: #ffc0cb;
+      --pink-light: #fff0f5;
+      --pink-dark: #d63384;
     }
 
-    /* Dark mode base */
-    [data-bs-theme="dark"] {
-      background-color: #121212;
-      color: #e9ecef;
-      background-image: radial-gradient(circle at top left, #1c1c1c, #121212);
-      background-attachment: fixed;
-      background-size: cover;
+    body {
+      background-color: var(--pink-light);
+      font-family: 'Poppins', sans-serif;
     }
 
-    /* Dark mode components */
-    [data-bs-theme="dark"] .navbar,
-    [data-bs-theme="dark"] .card,
-    [data-bs-theme="dark"] .dropdown-menu,
-    [data-bs-theme="dark"] .modal-content,
-    [data-bs-theme="dark"] .list-group-item,
-    [data-bs-theme="dark"] [data-theme-sensitive] {
-      background-color: #1c1c1c !important;
-      color: #e9ecef !important;
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(90deg, var(--pink-primary), var(--pink-secondary));
+    }
+    .navbar-brand, .nav-link {
+      color: #fff !important;
+      font-weight: 600;
+    }
+    .nav-link:hover {
+      color: var(--pink-dark) !important;
     }
 
-    /* Buttons */
-    [data-bs-theme="dark"] .btn-primary {
-      background-color: #0d6efd;
-      border-color: #0d6efd;
+    /* Dropdown menus */
+    .dropdown-menu {
+      background-color: var(--pink-secondary);
+      border: none;
+    }
+    .dropdown-item {
+      color: #6a1b4d;
+      transition: background-color var(--transition-speed) ease;
+    }
+    .dropdown-item:hover {
+      background-color: var(--pink-primary);
       color: #fff;
     }
 
-    [data-bs-theme="dark"] .btn-outline-light {
-      border-color: #e9ecef;
-      color: #e9ecef;
+    /* Buttons */
+    .btn-primary {
+      background-color: var(--pink-primary);
+      border-color: var(--pink-primary);
+      color: #fff;
+      border-radius: 30px;
+      font-weight: 600;
     }
-    [data-bs-theme="dark"] .btn-outline-light:hover {
-      background-color: #e9ecef;
-      color: #121212;
+    .btn-primary:hover {
+      background-color: #ff85c1;
+      border-color: #ff85c1;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(255,105,180,0.4);
+    }
+
+    .btn-outline-secondary {
+      border-color: var(--pink-primary);
+      color: var(--pink-primary);
+      border-radius: 30px;
+      font-weight: 600;
+    }
+    .btn-outline-secondary:hover {
+      background-color: var(--pink-primary);
+      color: #fff;
     }
 
     /* Links */
-    [data-bs-theme="dark"] a { color: #66b2ff; }
-    [data-bs-theme="dark"] a:hover { color: #99ccff; }
+    a { color: var(--pink-primary); }
+    a:hover { color: var(--pink-dark); }
 
-    /* Smooth transitions */
-    html, body, main, header, footer,
-    .navbar, .card, .dropdown-menu,
-    .modal-content, .list-group-item,
-    .btn, a {
-      transition: background-color var(--transition-speed) ease,
-                  color var(--transition-speed) ease,
-                  background-image var(--transition-speed) ease;
+    /* Footer */
+    footer {
+      background: var(--pink-primary);
+      color: #fff;
+      padding: 1rem 0;
+      text-align: center;
     }
-
-    /* Dropdown submenu */
-    .dropdown-submenu { position: relative; }
-    .dropdown-submenu .dropdown-menu {
-      top: 0; left: 100%; margin-top: -1px;
+    footer a {
+      color: var(--pink-light);
     }
-
-    /* Fixed-size table */
-    .table-fixed { table-layout: fixed; width: 100%; }
-    .table-fixed th, .table-fixed td {
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    footer a:hover {
+      color: var(--pink-secondary);
     }
 
     /* Floating Buttons */
@@ -94,7 +111,6 @@
       align-items: center;
       justify-content: center;
     }
-
     #back-to-top {
       bottom: 20px;
       right: 20px;
@@ -106,7 +122,6 @@
       opacity: 1;
       pointer-events: auto;
     }
-
     #theme-toggle {
       bottom: 74px;
       right: 20px;
@@ -118,7 +133,7 @@
     }
     .btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      box-shadow: 0 6px 12px rgba(255,105,180,0.3);
     }
 
     /* Reduced motion preference */
@@ -130,7 +145,7 @@
 
   @stack('styles')
 </head>
-<body class="bg-body" role="document">
+<body role="document">
 
   @include('partials.header')
 
@@ -205,7 +220,6 @@
       toggleBtn.setAttribute('title', theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
     }
 
-    // Initialize theme
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
